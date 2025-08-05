@@ -10,6 +10,22 @@ const books = [
   { id: 3, title: '1984', author: 'George Orwell', year: 1949 }
 ];
 
+// API endpoint to return a book wrapped in a div
+app.get('/api/book/:id', (req, res) => {
+  const bookId = parseInt(req.params.id, 10);
+  const book = books.find(b => b.id === bookId);
+  if (!book) {
+    return res.status(404).send('<div>Book not found</div>');
+  }
+  res.send(`
+    <div>
+      <h2>${book.title}</h2>
+      <p><strong>Author:</strong> ${book.author}</p>
+      <p><strong>Year:</strong> ${book.year}</p>
+    </div>
+  `);
+});
+
 app.get('/book/:id', (req, res) => {
   const bookId = parseInt(req.params.id, 10);
   const book = books.find(b => b.id === bookId);
@@ -26,6 +42,15 @@ app.get('/book/:id', (req, res) => {
       </body>
     </html>
   `);
+});
+
+app.get('/api/json/book/:id', (req, res) => {
+  const bookId = parseInt(req.params.id, 10);
+  const book = books.find(b => b.id === bookId);
+  if (!book) {
+    return res.status(404).json({ error: 'Book not found' });
+  }
+  res.json(book);
 });
 
 const PORT = 3000;
